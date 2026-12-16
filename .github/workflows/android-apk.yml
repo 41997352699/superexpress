@@ -1,0 +1,66 @@
+name: Build Android APK (Super Express Motoboy)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-android-apk:
+    name: Gerar APK Debug (JDK 21 + Android SDK 35)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Baixar codigo-fonte
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Configurar JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar Android SDK Platform 35 e Build-Tools
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Configurar cache Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Instalar dependencias Node.js
+        run: npm install
+
+      - name: Gerar build Web (dist)
+        run: npm run build
+
+      - name: Sincronizar projeto Capacitor Android
+        run: npx cap sync android
+
+      - name: Compilar APK de depuracao (assembleDebug)
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Verificar arquivo APK gerado
+        run: ls -lh android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publicar APK como Artifact para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: super-express-motoboy-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,33 @@
+{
+	"appId": "com.superexpress.motoboy",
+	"appName": "Super Express Motoboy",
+	"webDir": "dist",
+	"backgroundColor": "#09090b",
+	"server": {
+		"androidScheme": "https",
+		"allowNavigation": [
+			"super-express-motoboy.ai.studio",
+			"*.ai.studio",
+			"ais-dev-pr45bwi2r7bqw43jjeww5w-373480780393.us-east1.run.app",
+			"*.run.app",
+			"calm-cosine-l01dl.firebaseapp.com",
+			"accounts.google.com",
+			"*.tile.openstreetmap.org",
+			"nominatim.openstreetmap.org"
+		]
+	},
+	"android": {
+		"backgroundColor": "#09090b",
+		"captureInput": true,
+		"webContentsDebuggingEnabled": false
+	},
+	"plugins": {
+		"PushNotifications": {
+			"presentationOptions": [
+				"badge",
+				"sound",
+				"alert"
+			]
+		}
+	}
+}

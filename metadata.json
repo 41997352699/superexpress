@@ -1,0 +1,10 @@
+{
+  "name": "Super Express Motoboy",
+  "description": "Plataforma completa de entregas expressas, despacho inteligente, tabelas de preço por zona, rastreamento OpenStreetMap e gestão financeira.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

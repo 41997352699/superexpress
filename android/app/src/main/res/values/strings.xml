@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Super Express Motoboy</string>
+    <string name="title_activity_main">Super Express Motoboy</string>
+    <string name="package_name">com.superexpress.motoboy</string>
+    <string name="custom_url_scheme">com.superexpress.motoboy</string>
+    <string name="continuous_media_channel_name">Áudio Contínuo em Segundo Plano</string>
+</resources>
